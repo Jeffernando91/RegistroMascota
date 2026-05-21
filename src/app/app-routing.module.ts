@@ -3,14 +3,15 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
-  },
-  {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'registromascota',
     pathMatch: 'full'
   },
+  {
+    path: 'registromascota',
+    loadChildren: () => import('./pages/registromascota/registromascota.module').then( m => m.RegistromascotaPageModule)
+  },
+  
 ];
 
 @NgModule({

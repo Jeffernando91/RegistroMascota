@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Registro de Mascota</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="formMascota">
+
+    <!-- Nombre -->
+    <ion-item>
+      <ion-label position="floating">Nombre de la mascota</ion-label>
+      <ion-input formControlName="nombre"></ion-input>
+    </ion-item>
+
+    <!-- Tipo -->
+    <ion-item>
+      <ion-label>Tipo de mascota</ion-label>
+      <ion-select formControlName="tipo" placeholder="Seleccione">
+        <ion-select-option value="perro">Perro</ion-select-option>
+        <ion-select-option value="gato">Gato</ion-select-option>
+        <ion-select-option value="gallo">Gallo</ion-select-option>
+        <ion-select-option value="gallina">Gallina</ion-select-option>
+        <ion-select-option value="otro">Otro</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Edad -->
+    <ion-item>
+      <ion-label position="floating">Edad</ion-label>
+      <ion-input type="number" formControlName="edad"></ion-input>
+    </ion-item>
+
+    <!-- Propietario -->
+    <ion-item>
+      <ion-label position="floating">Nombre del propietario</ion-label>
+      <ion-input formControlName="propietario"></ion-input>
+    </ion-item>
+
+    <!-- Botón -->
+    <ion-button 
+      expand="block" 
+      color="primary"
+      (click)="registrar()"
+      [disabled]="formMascota.invalid">
+      Registrar
+    </ion-button>
+
+  </form>
+
+</ion-content>
